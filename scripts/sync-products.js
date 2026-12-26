@@ -192,6 +192,9 @@ async function main() {
   console.log(`상품 ${products.length}개 확인`);
 
   console.log('3/4 BILIGIO products.js 생성');
+  if (!products.length) {
+    throw new Error('조회된 상품이 없어 기존 카페24 상품 목록을 유지합니다.');
+  }
   const productsJs = await makeProductsJs(products);
 
   console.log('4/4 Cafe24 /newhome/data/products.js 반영');
